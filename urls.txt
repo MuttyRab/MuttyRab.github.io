@@ -203,6 +203,7 @@ https://guihub.cc/free/text-to-speech-free.html
 https://guihub.cc/free/text-to-speech-mp3.html
 https://guihub.cc/free/jpg-to-pdf.html
 https://guihub.cc/free/pdf-to-jpg.html
+https://guihub.cc/free/webp-to-pdf.html
 https://guihub.cc/free/png-to-pdf.html
 https://guihub.cc/free/pdf-to-png.html
 https://guihub.cc/free/rotate-image.html
