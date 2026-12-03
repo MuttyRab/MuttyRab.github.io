@@ -27,6 +27,7 @@ https://guihub.cc/ai/caesium-compress.html
 https://guihub.cc/ai/caesium-folder.html
 https://guihub.cc/ai/cleanup-duplicates.html
 https://guihub.cc/ai/cleanup-photos.html
+https://guihub.cc/ai/cleanup-biggest.html
 https://guihub.cc/ai/cleanvoice-denoise.html
 https://guihub.cc/ai/clips-make.html
 https://guihub.cc/ai/clips-burn.html
@@ -44,6 +45,7 @@ https://guihub.cc/ai/duckdb-dedupe.html
 https://guihub.cc/ai/duckdb-query.html
 https://guihub.cc/ai/f2-rename.html
 https://guihub.cc/ai/ffmpeg-compress.html
+https://guihub.cc/ai/ffmpeg-compress-size.html
 https://guihub.cc/ai/ffmpeg-audio.html
 https://guihub.cc/ai/ffmpeg-gif.html
 https://guihub.cc/ai/ffmpeg-trim.html
@@ -61,6 +63,7 @@ https://guihub.cc/ai/pdfcpu-merge.html
 https://guihub.cc/ai/pdfcpu-split.html
 https://guihub.cc/ai/pdfcpu-optimize.html
 https://guihub.cc/ai/pdfcpu-encrypt.html
+https://guihub.cc/ai/pdfcpu-decrypt.html
 https://guihub.cc/ai/pdfcpu-form-fill.html
 https://guihub.cc/ai/photos-index.html
 https://guihub.cc/ai/photos-search.html

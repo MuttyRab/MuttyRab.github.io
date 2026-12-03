@@ -28,6 +28,8 @@ In the desktop app every program and model is included (works offline); via npx 
   `npx -y https://guihub.cc/cli.tgz run cleanup_duplicates --folder /path/to/folder --out /path/to/output.txt`
 - find similar or duplicate photos in my library → `cleanup_photos`
   `npx -y https://guihub.cc/cli.tgz run cleanup_photos --folder /path/to/folder --out /path/to/output.txt`
+- find the biggest files on my computer → `cleanup_biggest`
+  `npx -y https://guihub.cc/cli.tgz run cleanup_biggest --folder /path/to/folder --out /path/to/output.txt`
 - remove background noise from an audio recording → `cleanvoice_denoise`
   `npx -y https://guihub.cc/cli.tgz run cleanvoice_denoise --input /path/to/input.mp3 --out /path/to/output.wav`
 - turn a long video into Shorts, Reels or TikToks → `clips_make`
@@ -62,6 +64,8 @@ In the desktop app every program and model is included (works offline); via npx 
   `npx -y https://guihub.cc/cli.tgz run f2_rename --folder /path/to/folder --find "…"`
 - compress a video → `ffmpeg_compress`
   `npx -y https://guihub.cc/cli.tgz run ffmpeg_compress --input /path/to/input.mp4 --out /path/to/output.mp4`
+- compress a video to under 25 MB → `ffmpeg_compress_size`
+  `npx -y https://guihub.cc/cli.tgz run ffmpeg_compress_size --input /path/to/input.mp4 --out /path/to/output.mp4`
 - convert a video to MP3 → `ffmpeg_audio`
   `npx -y https://guihub.cc/cli.tgz run ffmpeg_audio --input /path/to/input --out /path/to/output.mp3`
 - make a GIF from a video → `ffmpeg_gif`
@@ -96,6 +100,8 @@ In the desktop app every program and model is included (works offline); via npx 
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_optimize --input /path/to/input.pdf --out /path/to/output.pdf`
 - add a password to a PDF → `pdfcpu_encrypt`
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_encrypt --input /path/to/input.pdf --upw "…" --opw "…" --out /path/to/output.pdf`
+- remove a password from a PDF → `pdfcpu_decrypt`
+  `npx -y https://guihub.cc/cli.tgz run pdfcpu_decrypt --input /path/to/input.pdf --out /path/to/output.pdf`
 - fill out a PDF form → `pdfcpu_form_fill`
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_form_fill --input /path/to/input.pdf --data "…" --out /path/to/output.pdf`
 - search my photos for something → `photos_index`
