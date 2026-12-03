@@ -68,6 +68,8 @@ In the desktop app every program and model is included (works offline); via npx 
   `npx -y https://guihub.cc/cli.tgz run ffmpeg_compress_size --input /path/to/input.mp4 --out /path/to/output.mp4`
 - convert a video to MP3 → `ffmpeg_audio`
   `npx -y https://guihub.cc/cli.tgz run ffmpeg_audio --input /path/to/input --out /path/to/output.mp3`
+- convert audio files to MP3 → `ffmpeg_audio_convert`
+  `npx -y https://guihub.cc/cli.tgz run ffmpeg_audio_convert --input /path/to/input --out /path/to/output`
 - make a GIF from a video → `ffmpeg_gif`
   `npx -y https://guihub.cc/cli.tgz run ffmpeg_gif --input /path/to/input --out /path/to/output.gif`
 - cut or trim a video → `ffmpeg_trim`
@@ -98,10 +100,16 @@ In the desktop app every program and model is included (works offline); via npx 
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_split --input /path/to/input.pdf --outDir /path/to/folder`
 - make a PDF smaller → `pdfcpu_optimize`
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_optimize --input /path/to/input.pdf --out /path/to/output.pdf`
+- rotate pages in a PDF → `pdfcpu_rotate`
+  `npx -y https://guihub.cc/cli.tgz run pdfcpu_rotate --input /path/to/input.pdf --out /path/to/output.pdf`
+- add a watermark to a PDF → `pdfcpu_watermark`
+  `npx -y https://guihub.cc/cli.tgz run pdfcpu_watermark --input /path/to/input.pdf --text "…" --out /path/to/output.pdf`
 - add a password to a PDF → `pdfcpu_encrypt`
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_encrypt --input /path/to/input.pdf --upw "…" --opw "…" --out /path/to/output.pdf`
 - remove a password from a PDF → `pdfcpu_decrypt`
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_decrypt --input /path/to/input.pdf --out /path/to/output.pdf`
+- extract pages from a PDF → `pdfcpu_extract_pages`
+  `npx -y https://guihub.cc/cli.tgz run pdfcpu_extract_pages --input /path/to/input.pdf --pages "…" --outDir /path/to/folder`
 - fill out a PDF form → `pdfcpu_form_fill`
   `npx -y https://guihub.cc/cli.tgz run pdfcpu_form_fill --input /path/to/input.pdf --data "…" --out /path/to/output.pdf`
 - search my photos for something → `photos_index`

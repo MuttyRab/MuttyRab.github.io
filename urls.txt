@@ -47,6 +47,7 @@ https://guihub.cc/ai/f2-rename.html
 https://guihub.cc/ai/ffmpeg-compress.html
 https://guihub.cc/ai/ffmpeg-compress-size.html
 https://guihub.cc/ai/ffmpeg-audio.html
+https://guihub.cc/ai/ffmpeg-audio-convert.html
 https://guihub.cc/ai/ffmpeg-gif.html
 https://guihub.cc/ai/ffmpeg-trim.html
 https://guihub.cc/ai/ffmpeg-add-subtitles.html
@@ -62,8 +63,11 @@ https://guihub.cc/ai/pandoc-write.html
 https://guihub.cc/ai/pdfcpu-merge.html
 https://guihub.cc/ai/pdfcpu-split.html
 https://guihub.cc/ai/pdfcpu-optimize.html
+https://guihub.cc/ai/pdfcpu-rotate.html
+https://guihub.cc/ai/pdfcpu-watermark.html
 https://guihub.cc/ai/pdfcpu-encrypt.html
 https://guihub.cc/ai/pdfcpu-decrypt.html
+https://guihub.cc/ai/pdfcpu-extract-pages.html
 https://guihub.cc/ai/pdfcpu-form-fill.html
 https://guihub.cc/ai/photos-index.html
 https://guihub.cc/ai/photos-search.html
