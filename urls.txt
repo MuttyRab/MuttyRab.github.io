@@ -39,6 +39,7 @@ https://guihub.cc/ai/docs-search.html
 https://guihub.cc/ai/docs-read.html
 https://guihub.cc/ai/dub-make.html
 https://guihub.cc/ai/dub-voiceover.html
+https://guihub.cc/ai/duckdb-summarize.html
 https://guihub.cc/ai/duckdb-convert.html
 https://guihub.cc/ai/duckdb-combine.html
 https://guihub.cc/ai/duckdb-dedupe.html

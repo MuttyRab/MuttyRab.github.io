@@ -52,6 +52,8 @@ In the desktop app every program and model is included (works offline); via npx 
   `npx -y https://guihub.cc/cli.tgz run dub_make --input /path/to/input.mp4 --subs /path/to/input.srt --out /path/to/output.mp4`
 - make a voice-over in Spanish → `dub_voiceover`
   `npx -y https://guihub.cc/cli.tgz run dub_voiceover --text "…" --out /path/to/output.mp3`
+- read a CSV file too big to upload → `duckdb_summarize`
+  `npx -y https://guihub.cc/cli.tgz run duckdb_summarize --input /path/to/input.csv`
 - convert CSV to Excel → `duckdb_convert`
   `npx -y https://guihub.cc/cli.tgz run duckdb_convert --input /path/to/input.csv --out /path/to/output.xlsx`
 - merge CSV files into one → `duckdb_combine`
