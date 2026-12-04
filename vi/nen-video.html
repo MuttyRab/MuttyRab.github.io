@@ -113,9 +113,9 @@ var at=await input.getPrimaryAudioTrack();var dur=await input.computeDuration();
 if(!dur||!isFinite(dur))throw new Error('could not read the video length');
 var cut=dur>300,end=Math.min(dur,300);
 var avc=await M.canEncodeVideo('avc'),aac=await M.canEncodeAudio('aac');
-var abr=at?(mb<=10?64000:128000):0,factor=0.97,best=null;
-for(var i=0;i<3;i++){var vbr=Math.max(120000,Math.floor((limit*8/end-abr)*factor));
- var sw=vt.displayWidth,sh=vt.displayHeight,short=Math.min(sw,sh),tgt=vbr>3000000?1080:vbr>1400000?720:vbr>600000?480:360,s=Math.min(1,tgt/short);
+var abr=at?(mb<=2?32000:mb<=10?64000:128000):0,factor=0.97,best=null;
+for(var i=0;i<3;i++){var vbr=Math.max(mb<=2?40000:120000,Math.floor((limit*8/end-abr)*factor));
+ var sw=vt.displayWidth,sh=vt.displayHeight,short=Math.min(sw,sh),tgt=vbr>3000000?1080:vbr>1400000?720:vbr>600000?480:vbr>250000?360:240,s=Math.min(1,tgt/short);
  var w=Math.round(sw*s/2)*2,h=Math.round(sh*s/2)*2;
  var out=new M.Output({format:avc?new M.Mp4OutputFormat({fastStart:'in-memory'}):new M.WebMOutputFormat(),target:new M.BufferTarget()});
  var conv=await M.Conversion.init({input:input,output:out,trim:{start:0,end:end},video:{width:w,height:h,fit:'fill',codec:avc?'avc':'vp9',bitrate:vbr,forceTranscode:true},audio:at?{codec:avc&&aac?'aac':'opus',bitrate:abr,numberOfChannels:2,forceTranscode:true}:undefined});
@@ -123,7 +123,7 @@ for(var i=0;i<3;i++){var vbr=Math.max(120000,Math.floor((limit*8/end-abr)*factor
  conv.onProgress=function(p){status('Compressing'+(i?' (pass '+(i+1)+')':'')+'… '+Math.round(p*100)+'%')};
  await conv.execute();var buf=out.target.buffer;best={buf:buf,w:w,h:h};if(buf.byteLength<=mb*1000*1000)break;factor*=0.8*(mb*1000*1000)/buf.byteLength;}
 var ext=avc?'mp4':'webm';var size=(best.buf.byteLength/1e6).toFixed(1);
-return [{name:f.name.replace(/\.[^.]+$/,'')+'-'+mb+'mb.'+ext,blob:new Blob([best.buf],{type:'video/'+ext}),info:(f.size/1e6).toFixed(1)+' MB → '+size+' MB · '+best.w+'×'+best.h+(cut?' · first 5 minutes (free limit)':'')}];}
+return [{name:f.name.replace(/\.[^.]+$/,'')+'-'+mb+'mb.'+ext,blob:new Blob([best.buf],{type:'video/'+ext}),info:(f.size/1e6).toFixed(1)+' MB → '+size+' MB · '+best.w+'×'+best.h+(cut?' · first 5 minutes (free limit)':'')+(best.buf.byteLength>mb*1000*1000?' · still over '+mb+' MB — trim the clip shorter and try again':'')}];}
 var pick=document.getElementById('pick'),txt=document.getElementById('txt'),res=document.getElementById('res');
 var recd=null,recb=document.getElementById('rec');function input(){return recd?[recd]:txt?(txt.value.trim()?[txt.value.trim()]:[]):pick.files}
 GH.again=function(){if(input().length)start()};
