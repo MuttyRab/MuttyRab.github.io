@@ -97,6 +97,8 @@ https://guihub.cc/free/compress-image-to-200kb.html
 https://guihub.cc/free/compress-image-to-500kb.html
 https://guihub.cc/free/compress-image-to-1mb.html
 https://guihub.cc/free/compress-image-to-2mb.html
+https://guihub.cc/free/compress-image-to-5mb.html
+https://guihub.cc/free/compress-image-to-10mb.html
 https://guihub.cc/free/ffmpeg-command-generator.html
 https://guihub.cc/free/pandoc-command-generator.html
 https://guihub.cc/free/7zip-command-generator.html
