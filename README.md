@@ -26,7 +26,7 @@ GUI Hub is a desktop app for **Windows, macOS and Linux** that gives well-known 
 - Runs the official, pinned, SHA-256-verified release of each tool.
 - Files never leave your computer.
 
-## MCP tools (73)
+## MCP tools (74)
 
 | Tool | What it does |
 |---|---|
@@ -78,6 +78,7 @@ GUI Hub is a desktop app for **Windows, macOS and Linux** that gives well-known 
 | `pandoc_convert` | Convert documents between formats with Pandoc (input format is detected from the file extension: .docx .md .html .epub .odt .rtf .txt .tex). Several inputs are concatenated in order. Use to='gfm' to turn Word/HTML into Markdown for reading or editing. |
 | `pandoc_write` | Create a real document file on the user's computer from Markdown you write (pass the full text in `text`): Word (.docx), PowerPoint (.pptx — each `## heading` starts a new slide), OpenDocument (.odt), HTML, EPUB or RTF. The `out` file extension should match `to`. |
 | `pdfcpu_merge` | Combine several PDFs into one, in the order listed. |
+| `pdfcpu_import` | Turn photos or scans (JPG, PNG, WebP, TIFF) into one PDF — one page per image, in the order listed. |
 | `pdfcpu_split` | Split a PDF into smaller files. |
 | `pdfcpu_optimize` | Shrink a PDF by removing duplicate and unused data. Text and images stay the same quality. |
 | `pdfcpu_rotate` | Rotate all pages or a range of pages. |

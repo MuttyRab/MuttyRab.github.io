@@ -47,6 +47,12 @@ test('pdfcpu merge puts output before inputs', () => {
   assert.deepStrictEqual(argv, ['merge', '/x/all.pdf', '/x/1.pdf', '/x/2.pdf']);
 });
 
+test('pdfcpu import puts out before images; page size via description', () => {
+  let { argv } = buildCommand(action('pdfcpu', 'import'), { images: ['/x/1.jpg', '/x/2.png'], out: '/x/all.pdf' });
+  assert.deepStrictEqual(argv, ['import', '/x/all.pdf', '/x/1.jpg', '/x/2.png']);
+  ({ argv } = buildCommand(action('pdfcpu', 'import'), { images: ['/x/1.jpg'], page: 'a4', out: '/x/a.pdf' }));
+  assert.deepStrictEqual(argv, ['import', 'f:A4, pos:c, sc:1.0 rel', '/x/a.pdf', '/x/1.jpg']);
+});
 test('pdfcpu split hides span unless mode=span', () => {
   let { argv } = buildCommand(action('pdfcpu', 'split'), { input: '/i.pdf', outDir: '/o' });
   assert.deepStrictEqual(argv, ['split', '--mode', 'span', '/i.pdf', '/o', '1']);

@@ -108,7 +108,7 @@ function place(doc,im,W,H,sz){var pw,ph;if(sz==='fit'){pw=W*0.75;ph=H*0.75}else{
  var m=sz==='fit'?0:28,s=Math.min((pw-2*m)/W,(ph-2*m)/H),page=doc.addPage([pw,ph]);page.drawImage(im,{x:(pw-W*s)/2,y:(ph-H*s)/2,width:W*s,height:H*s})}
 function pic(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){no(new Error(f.name+' is not an image this browser can open'))};i.src=URL.createObjectURL(f)})}
 function shrink(img,md,q){var r=Math.min(1,md/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*r));c.height=Math.max(1,Math.round(img.naturalHeight*r));var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return new Promise(function(ok){c.toBlob(function(b){b.arrayBuffer().then(ok)},'image/jpeg',q)})}
-async function run(files,status){var sz=document.getElementById('psz').value,lim=+document.getElementById('plim').value,out,note='';
+async function run(files,status){var sz=document.getElementById('psz').value,lim=+((document.getElementById('plim')||{}).value||0),out,note='';
 if(!lim){var doc=await PDFLib.PDFDocument.create();
 for(var k=0;k<files.length;k++){var f=files[k];status('Adding '+(k+1)+'/'+files.length+'…');var bytes=await f.arrayBuffer(),im;
  try{im=/png$/i.test(f.type)?await doc.embedPng(bytes):/jpe?g$/i.test(f.type)?await doc.embedJpg(bytes):await doc.embedJpg(await jpeg(f))}catch(e){im=await doc.embedJpg(await jpeg(f))}

@@ -100,6 +100,97 @@
       ]
     },
     {
+      "id": "import",
+      "label": "Images to PDF",
+      "description": "Turn photos or scans (JPG, PNG, WebP, TIFF) into one PDF — one page per image, in the order listed.",
+      "fields": [
+        {
+          "id": "images",
+          "label": "Images",
+          "type": "files",
+          "required": true,
+          "filters": [
+            {
+              "name": "Images",
+              "extensions": [
+                "jpg",
+                "jpeg",
+                "png",
+                "webp",
+                "tif",
+                "tiff"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "page",
+          "label": "Page size",
+          "type": "select",
+          "default": "image",
+          "options": [
+            {
+              "value": "image",
+              "label": "Same as each image"
+            },
+            {
+              "value": "a4",
+              "label": "A4 (image fitted and centred)"
+            },
+            {
+              "value": "letter",
+              "label": "US Letter (image fitted and centred)"
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "label": "Save PDF as (choose a new name — an existing PDF gets the pages added to its end)",
+          "type": "savefile",
+          "required": true,
+          "filters": [
+            {
+              "name": "PDF",
+              "extensions": [
+                "pdf"
+              ]
+            }
+          ]
+        }
+      ],
+      "argv": [
+        "import",
+        {
+          "when": "page",
+          "equals": "a4",
+          "argv": [
+            "f:A4, pos:c, sc:1.0 rel"
+          ]
+        },
+        {
+          "when": "page",
+          "equals": "letter",
+          "argv": [
+            "f:Letter, pos:c, sc:1.0 rel"
+          ]
+        },
+        {
+          "field": "out"
+        },
+        {
+          "field": "images"
+        }
+      ],
+      "openAfter": "out",
+      "successMessage": "PDF created.",
+      "helpArgs": [
+        [
+          "help",
+          "import"
+        ]
+      ]
+    },
+    {
       "id": "split",
       "label": "Split",
       "description": "Split a PDF into smaller files.",
