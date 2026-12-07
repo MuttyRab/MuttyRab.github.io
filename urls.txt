@@ -211,6 +211,7 @@ https://guihub.cc/free/photo-collage-maker.html
 https://guihub.cc/free/crop-image.html
 https://guihub.cc/free/remove-exif-data.html
 https://guihub.cc/free/watermark-photo.html
+https://guihub.cc/free/normalize-multiple-audio-files.html
 https://guihub.cc/free/compress-image.html
 https://guihub.cc/free/image-to-text.html
 https://guihub.cc/free/pdf-to-text.html
