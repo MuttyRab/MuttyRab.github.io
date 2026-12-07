@@ -32,7 +32,10 @@ jobs:
       - name: Zip
         shell: pwsh
         run: |
-          Rename-Item source/app/dist/win-unpacked "GUI Hub"
+          # The offline test can leave the app (or its engines) running, which locks the folder.
+          Get-Process | Where-Object { $_.Path -and $_.Path -like "*win-unpacked*" } | Stop-Process -Force -ErrorAction SilentlyContinue
+          for ($i = 0; $i -lt 10; $i++) { try { Rename-Item source/app/dist/win-unpacked "GUI Hub" -ErrorAction Stop; break } catch { Start-Sleep -Seconds 6 } }
+          if (-not (Test-Path "source/app/dist/GUI Hub")) { throw "could not rename win-unpacked" }
           @(
             'GUI Hub - every tool, works offline',
             '',
