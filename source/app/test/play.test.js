@@ -34,7 +34,10 @@ function client(env) {
   };
 }
 
-test('MCP speak: play=true reads aloud without an output path; otherwise out is needed', { skip: process.platform === 'win32' }, async () => {
+// Skipped on Windows (fake engine is a shell script) and macOS: on the GitHub macOS runner this test hung
+// the whole release (2026-12-07, v0.25.0) — the afplay path is still covered by the playerCommand test above.
+// The timeout makes any future hang fail fast instead of blocking a release for hours.
+test('MCP speak: play=true reads aloud without an output path; otherwise out is needed', { skip: process.platform === 'win32' || process.platform === 'darwin', timeout: 60000 }, async () => {
   const userData = fs.mkdtempSync(path.join(os.tmpdir(), 'gh-play-'));
   const spec = JSON.parse(fs.readFileSync(path.join(catalog, 'speak', 'spec.json'), 'utf8'));
   const key = platformKey();
