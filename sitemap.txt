@@ -230,6 +230,7 @@ https://guihub.cc/free/text-to-speech-free.html
 https://guihub.cc/free/text-to-speech-mp3.html
 https://guihub.cc/free/jpg-to-pdf.html
 https://guihub.cc/free/pdf-to-jpg.html
+https://guihub.cc/free/batch-convert-pdf-to-jpg.html
 https://guihub.cc/free/pdf-to-jpg-under-100kb.html
 https://guihub.cc/free/jpg-to-pdf-under-1mb.html
 https://guihub.cc/free/webp-to-pdf.html
