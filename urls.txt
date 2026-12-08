@@ -264,6 +264,7 @@ https://guihub.cc/free/excel-to-json.html
 https://guihub.cc/free/json-to-excel.html
 https://guihub.cc/free/split-pdf.html
 https://guihub.cc/free/rotate-pdf.html
+https://guihub.cc/free/batch-compress-png.html
 https://guihub.cc/free/batch-compress-jpg.html
 https://guihub.cc/free/batch-convert-png-to-jpg.html
 https://guihub.cc/free/batch-convert-webp-to-jpg.html
