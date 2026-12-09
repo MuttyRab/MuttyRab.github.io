@@ -167,7 +167,7 @@ GUI Hub has three apps — **Essentials** (video, photos, Word/PowerPoint/PDF, t
 
 ## Guides
 
-- [Merge, Compress and Password-Protect PDFs Offline](https://guihub.cc/guides/merge-compress-protect-pdf-offline.html)
+- [Offline PDF Compressor & Combiner — Merge, Compress, Lock](https://guihub.cc/guides/merge-compress-protect-pdf-offline.html)
 - [Bulk Rename Hundreds of Files Safely, with Preview](https://guihub.cc/guides/bulk-rename-files-with-preview.html)
 - [Send Large Files Without the Cloud — Free](https://guihub.cc/guides/send-large-files-without-cloud.html)
 - [Move Google Photos to Immich (Takeout Import), Step by Step](https://guihub.cc/guides/google-takeout-to-immich-without-command-line.html)
@@ -186,7 +186,7 @@ GUI Hub has three apps — **Essentials** (video, photos, Word/PowerPoint/PDF, t
 - [A simpler alternative to HandBrake for shrinking videos](https://guihub.cc/guides/handbrake-alternative-simple-video-compressor.html)
 - [Convert CSV to Excel (and back) without uploading your data](https://guihub.cc/guides/csv-to-excel-without-uploading.html)
 - [Open RAR and 7z Files and Make a Password-Protected ZIP](https://guihub.cc/guides/open-rar-7z-files-mac-windows-zip-with-password.html)
-- [Transcribe Audio or Video to Text Offline (Free)](https://guihub.cc/guides/transcribe-audio-video-to-text-offline.html)
+- [Offline Audio Transcription: Audio or Video to Text, Free](https://guihub.cc/guides/transcribe-audio-video-to-text-offline.html)
 - [An offline alternative to LALAL.AI and online vocal removers](https://guihub.cc/guides/lalal-ai-alternative-offline-vocal-remover.html)
 - [Offline Otter.ai Alternative: Meeting Transcripts](https://guihub.cc/guides/otter-ai-alternative-offline-meeting-transcription.html)
 - [A free-to-try offline alternative to ElevenLabs for voiceovers](https://guihub.cc/guides/elevenlabs-alternative-offline-text-to-speech.html)
