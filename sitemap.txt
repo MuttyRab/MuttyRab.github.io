@@ -132,6 +132,7 @@ https://guihub.cc/free/ogg-to-mp3.html
 https://guihub.cc/free/webm-to-mp3.html
 https://guihub.cc/free/mov-to-mp3.html
 https://guihub.cc/free/batch-convert-wav-to-mp3.html
+https://guihub.cc/free/convert-all-videos-to-mp4.html
 https://guihub.cc/free/mov-to-mp4.html
 https://guihub.cc/free/webm-to-mp4.html
 https://guihub.cc/free/mkv-to-mp4.html
