@@ -150,6 +150,7 @@ https://guihub.cc/free/compress-pdf-to-10mb.html
 https://guihub.cc/free/merge-pdf-under-2mb.html
 https://guihub.cc/free/heic-to-jpg.html
 https://guihub.cc/free/heic-to-png.html
+https://guihub.cc/free/batch-convert-heic-to-jpg.html
 https://guihub.cc/free/convert-image-to-jpg.html
 https://guihub.cc/free/convert-image-to-png.html
 https://guihub.cc/free/transcribe-multiple-audio-files.html
