@@ -229,6 +229,7 @@ GUI Hub has three apps — **Essentials** (video, photos, Word/PowerPoint/PDF, t
 - [Let Claude See Through Your Webcam, Hands-Free](https://guihub.cc/guides/let-claude-see-through-your-webcam.html)
 - [Let Claude Search Your Photos by What's in Them](https://guihub.cc/guides/search-your-photos-with-ai-offline.html)
 - [Let Claude Search Inside Your PDFs and Word Files, Offline](https://guihub.cc/guides/search-inside-pdf-and-word-files-with-ai.html)
+- [DuckDB to Excel: Export, Import or Connect (3 Ways)](https://guihub.cc/guides/duckdb-to-excel.html)
 
 ## About this repository
 

@@ -645,4 +645,5 @@ https://guihub.cc/guides/make-scanned-pdf-searchable-offline.html
 https://guihub.cc/guides/let-claude-see-through-your-webcam.html
 https://guihub.cc/guides/search-your-photos-with-ai-offline.html
 https://guihub.cc/guides/search-inside-pdf-and-word-files-with-ai.html
+https://guihub.cc/guides/duckdb-to-excel.html
 https://guihub.cc/legal.html
