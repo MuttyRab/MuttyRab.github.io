@@ -323,6 +323,7 @@ No MCP needed: run `npx -y https://guihub.cc/cli.tgz list`, then `npx -y https:/
 - [Let Claude Search Your Photos by What's in Them](https://guihub.cc/guides/search-your-photos-with-ai-offline.html)
 - [Let Claude Search Inside Your PDFs and Word Files, Offline](https://guihub.cc/guides/search-inside-pdf-and-word-files-with-ai.html)
 - [DuckDB to Excel: Export, Import or Connect (3 Ways)](https://guihub.cc/guides/duckdb-to-excel.html)
+- [Rename PDF Files by Their Content with AI — Options Compared](https://guihub.cc/guides/rename-pdf-files-by-content-with-ai.html)
 
 ## Notes
 - GUI Hub is independent and not affiliated with the upstream projects; each program is downloaded from its official GitHub release and verified by SHA-256.
