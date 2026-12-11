@@ -274,6 +274,7 @@ https://guihub.cc/free/batch-convert-psd-to-png.html
 https://guihub.cc/free/combine-mp3-into-audiobook.html
 https://guihub.cc/free/extract-images-from-pdf.html
 https://guihub.cc/free/rotate-multiple-pdf-files.html
+https://guihub.cc/free/bulk-convert-csv-to-xlsx.html
 https://guihub.cc/free/batch-convert-excel-to-csv.html
 https://guihub.cc/free/merge-multiple-csv-files.html
 https://guihub.cc/free/batch-compress-png.html
