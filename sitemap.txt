@@ -134,6 +134,7 @@ https://guihub.cc/free/mov-to-mp3.html
 https://guihub.cc/free/batch-convert-wav-to-mp3.html
 https://guihub.cc/free/batch-convert-m4a-to-mp3.html
 https://guihub.cc/free/batch-convert-flac-to-mp3.html
+https://guihub.cc/free/bulk-convert-audio-to-mp3.html
 https://guihub.cc/free/convert-all-videos-to-mp4.html
 https://guihub.cc/free/mov-to-mp4.html
 https://guihub.cc/free/webm-to-mp4.html
