@@ -275,7 +275,6 @@
       ],
       "argv": [
         "nup",
-        "--",
         {
           "when": "paper",
           "equals": "a4",
