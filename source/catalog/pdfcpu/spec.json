@@ -686,6 +686,62 @@
       ]
     },
     {
+      "id": "extract-images",
+      "label": "Extract images",
+      "description": "Save every picture embedded in a PDF (photos, scans, logos) as its original image file — no re-compression.",
+      "fields": [
+        {
+          "id": "input",
+          "label": "PDF",
+          "type": "file",
+          "required": true,
+          "filters": [
+            {
+              "name": "PDF",
+              "extensions": [
+                "pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pages",
+          "label": "Pages (leave empty for all)",
+          "type": "text",
+          "placeholder": "e.g. 1-3,7"
+        },
+        {
+          "id": "outDir",
+          "label": "Output folder",
+          "type": "folder",
+          "required": true
+        }
+      ],
+      "argv": [
+        "extract",
+        "--mode",
+        "image",
+        {
+          "field": "pages",
+          "flag": "--pages"
+        },
+        {
+          "field": "input"
+        },
+        {
+          "field": "outDir"
+        }
+      ],
+      "openAfter": "outDir",
+      "successMessage": "Images extracted.",
+      "helpArgs": [
+        [
+          "help",
+          "extract"
+        ]
+      ]
+    },
+    {
       "id": "form-fields",
       "label": "List form fields",
       "runLabel": "List fields",
