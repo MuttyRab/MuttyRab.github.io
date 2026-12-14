@@ -233,6 +233,7 @@ GUI Hub has three apps — **Essentials** (video, photos, Word/PowerPoint/PDF, t
 - [Let Claude Search Inside Your PDFs and Word Files, Offline](https://guihub.cc/guides/search-inside-pdf-and-word-files-with-ai.html)
 - [DuckDB to Excel: Export, Import or Connect (3 Ways)](https://guihub.cc/guides/duckdb-to-excel.html)
 - [Rename PDF Files by Their Content with AI — Options Compared](https://guihub.cc/guides/rename-pdf-files-by-content-with-ai.html)
+- [How to Batch Print All PDF Files in a Folder (Windows, Mac) — 4 Free Ways](https://guihub.cc/guides/batch-print-pdf-files-in-a-folder.html)
 - [Can ChatGPT Convert Images to PDF? What Works (Free, No Upload)](https://guihub.cc/guides/can-chatgpt-convert-images-to-pdf.html)
 - [Can ChatGPT Compress a Video? What Works Instead (Free & Offline)](https://guihub.cc/guides/can-chatgpt-compress-a-video.html)
 
