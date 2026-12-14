@@ -191,6 +191,125 @@
       ]
     },
     {
+      "id": "images-per-page",
+      "label": "Several images per page",
+      "description": "Put 2, 4, 6, 9 or 16 photos or scans on each page of one PDF — contact sheets, print-outs, photo handouts.",
+      "fields": [
+        {
+          "id": "images",
+          "label": "Images",
+          "type": "files",
+          "required": true,
+          "filters": [
+            {
+              "name": "Images",
+              "extensions": [
+                "jpg",
+                "jpeg",
+                "png",
+                "webp",
+                "tif",
+                "tiff"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "n",
+          "label": "Images per page",
+          "type": "select",
+          "default": "4",
+          "options": [
+            {
+              "value": "2",
+              "label": "2"
+            },
+            {
+              "value": "4",
+              "label": "4"
+            },
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "9",
+              "label": "9"
+            },
+            {
+              "value": "16",
+              "label": "16"
+            }
+          ]
+        },
+        {
+          "id": "paper",
+          "label": "Paper",
+          "type": "select",
+          "default": "a4",
+          "options": [
+            {
+              "value": "a4",
+              "label": "A4"
+            },
+            {
+              "value": "letter",
+              "label": "US Letter"
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "label": "Save PDF as",
+          "type": "savefile",
+          "required": true,
+          "filters": [
+            {
+              "name": "PDF",
+              "extensions": [
+                "pdf"
+              ]
+            }
+          ]
+        }
+      ],
+      "argv": [
+        "nup",
+        "--",
+        {
+          "when": "paper",
+          "equals": "a4",
+          "argv": [
+            "form:A4, border:off, margin:10"
+          ]
+        },
+        {
+          "when": "paper",
+          "equals": "letter",
+          "argv": [
+            "form:Letter, border:off, margin:10"
+          ]
+        },
+        {
+          "field": "out"
+        },
+        {
+          "field": "n"
+        },
+        {
+          "field": "images"
+        }
+      ],
+      "openAfter": "out",
+      "successMessage": "PDF created.",
+      "helpArgs": [
+        [
+          "help",
+          "nup"
+        ]
+      ]
+    },
+    {
       "id": "split",
       "label": "Split",
       "description": "Split a PDF into smaller files.",
