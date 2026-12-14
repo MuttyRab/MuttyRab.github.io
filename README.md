@@ -26,7 +26,7 @@ GUI Hub is a desktop app for **Windows, macOS and Linux** that gives well-known 
 - Runs the official, pinned, SHA-256-verified release of each tool.
 - Files never leave your computer.
 
-## MCP tools (76)
+## MCP tools (77)
 
 | Tool | What it does |
 |---|---|
@@ -86,6 +86,7 @@ GUI Hub is a desktop app for **Windows, macOS and Linux** that gives well-known 
 | `pdfcpu_watermark` | Stamp text such as DRAFT or CONFIDENTIAL across every page. |
 | `pdfcpu_encrypt` | Protect a PDF with AES-256 encryption. |
 | `pdfcpu_decrypt` | Remove the password from a PDF you have the password for. |
+| `pdfcpu_remove_pages` | Delete pages from a PDF — for example the cover page (1), the last page (l), or 1,3-5. |
 | `pdfcpu_extract_pages` | Save selected pages as separate PDF files. |
 | `pdfcpu_extract_images` | Save every picture embedded in a PDF (photos, scans, logos) as its original image file — no re-compression. |
 | `pdfcpu_form_fields` | List the fillable fields of a PDF form on the user's computer (text fields, checkboxes, radio buttons, dropdowns, dates) with their names, ids and current values, as fill-ready JSON. ALWAYS call this first when the user wants a PDF form filled in (applications, tax forms, contracts, registration or intake forms); then put the user's answers into the 'value' entries and pass that JSON to pdfcpu_form_fill. |

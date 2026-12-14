@@ -747,6 +747,71 @@
       ]
     },
     {
+      "id": "remove-pages",
+      "label": "Remove pages",
+      "description": "Delete pages from a PDF — for example the cover page (1), the last page (l), or 1,3-5.",
+      "fields": [
+        {
+          "id": "input",
+          "label": "PDF",
+          "type": "file",
+          "required": true,
+          "filters": [
+            {
+              "name": "PDF",
+              "extensions": [
+                "pdf"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pages",
+          "label": "Pages to remove",
+          "type": "text",
+          "required": true,
+          "placeholder": "1   or   l (last page)   or   1,3-5"
+        },
+        {
+          "id": "out",
+          "label": "Save PDF as",
+          "type": "savefile",
+          "required": true,
+          "filters": [
+            {
+              "name": "PDF",
+              "extensions": [
+                "pdf"
+              ]
+            }
+          ]
+        }
+      ],
+      "argv": [
+        "pages",
+        "remove",
+        {
+          "field": "pages",
+          "flag": "--pages"
+        },
+        {
+          "field": "input"
+        },
+        {
+          "field": "out"
+        }
+      ],
+      "openAfter": "out",
+      "successMessage": "Pages removed.",
+      "helpArgs": [
+        [
+          "help",
+          "pages",
+          "remove"
+        ]
+      ]
+    },
+    {
       "id": "extract-pages",
       "label": "Extract pages",
       "description": "Save selected pages as separate PDF files.",
