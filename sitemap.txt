@@ -418,5 +418,6 @@ https://guihub.cc/guides/search-your-photos-with-ai-offline.html
 https://guihub.cc/guides/search-inside-pdf-and-word-files-with-ai.html
 https://guihub.cc/guides/duckdb-to-excel.html
 https://guihub.cc/guides/rename-pdf-files-by-content-with-ai.html
+https://guihub.cc/guides/can-chatgpt-convert-images-to-pdf.html
 https://guihub.cc/guides/can-chatgpt-compress-a-video.html
 https://guihub.cc/legal.html
