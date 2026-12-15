@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Read PDF Aloud Free — PDF, EPUB & Word Text to Speech, No Upload</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><meta name="description" content="Free read-aloud for PDF, EPUB and Word: natural voices, any speed, remembers where you stopped. Runs in your browser — nothing is uploaded."><link rel="canonical" href="https://guihub.cc/read-aloud/"><meta property="og:title" content="Read PDF Aloud Free — PDF, EPUB &amp; Word Text to Speech, No Upload"><meta property="og:description" content="Free read-aloud for PDF, EPUB and Word: natural voices, any speed, remembers where you stopped. Runs in your browser — nothing is uploaded."><meta property="og:url" content="https://guihub.cc/read-aloud/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GUI Hub Read Aloud","applicationCategory":"UtilitiesApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free read-aloud for PDF, EPUB and Word: natural voices, any speed, remembers where you stopped. Runs in your browser — nothing is uploaded."}</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ac4e468de89419fb0b3e91bb186422d"}'></script>
+<style>
+:root{
+  --paper:#ffffff; --paper2:#f6f7f9; --ink:#0f1115; --ink2:#454b55; --ink3:#6b7280;
+  --rule:rgba(15,17,21,.12); --rule2:rgba(15,17,21,.22); --acc:#2f5bea; --acc-ink:#fff; --hl:#e8eeff;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --serif:"Iowan Old Style","Charter","Georgia",serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0e1013; --paper2:#15181d; --ink:#eef0f3; --ink2:#c3c8d0; --ink3:#8b93a0;
+  --rule:rgba(238,240,243,.12); --rule2:rgba(238,240,243,.24); --acc:#7d9bff; --acc-ink:#0b0e12; --hl:#1c2540;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink2);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.lbl{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.mast{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+.word{font:600 18px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.word b{display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--acc);border-radius:2px;transform:translateY(-1px)}
+.hide{display:none!important}
+/* Library */
+.hero{padding:34px 0 22px}
+.hero .lbl{display:block;margin-bottom:18px}
+h1{margin:0;color:var(--ink);font:600 clamp(2.8rem,14vw,4.2rem)/.95 var(--sans);letter-spacing:-.045em}
+h1 span{color:var(--ink3)}
+.hero p{margin:18px 0 0;max-width:36ch;font-size:17px;line-height:1.55}
+.open{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:8px;font:600 16px var(--sans)}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.line{border:1px solid var(--rule2);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.hero .formats{margin:12px 0 0;font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+section.lib{padding:34px 0 10px}
+.sh{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--rule2)}
+.sh .no{font:500 12px/1 var(--mono);color:var(--ink3)}
+.sh h2{margin:0;font:600 22px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.sh .ct{font:500 12px/1 var(--mono);color:var(--ink3)}
+#recent{list-style:none;margin:0;padding:0}
+#recent li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-height:66px;padding:12px 0;border-bottom:1px solid var(--rule)}
+#recent b{display:block;font:500 17px/1.3 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#recent small{display:block;margin-top:3px;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--ink3)}
+#recent .bar{height:2px;margin-top:8px;background:var(--rule)}#recent .bar i{display:block;height:100%;background:var(--acc)}
+#recent .rm{width:40px;height:40px;color:var(--ink3);font-size:20px}
+.empty{padding:22px 0;color:var(--ink3)}
+.paste{margin:18px 0 0}
+.paste textarea{width:100%;min-height:160px;padding:14px;border:1px solid var(--rule2);border-radius:8px;background:var(--paper2);color:var(--ink);font:16px/1.55 var(--sans);resize:vertical}
+.paste .row{display:flex;gap:10px;margin-top:10px}.paste .row .btn{flex:1}
+.pro{margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--ink)}
+.pro h2{margin:0 0 6px;font:600 24px/1.1 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.pro p{margin:0 0 16px;max-width:40ch}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.keybox{display:none;margin-top:14px}.keybox.on{display:block}
+.keybox input{width:100%;height:50px;padding:0 14px;border:1px solid var(--rule2);border-radius:8px;background:var(--paper2);color:var(--ink);font:400 15px var(--mono)}
+.keybox .btn{margin-top:10px;width:100%}
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}
+footer{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;line-height:1.6;color:var(--ink3)}
+/* Reader */
+.rbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;height:54px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.rbar .back{display:flex;align-items:center;gap:6px;height:100%;padding:0 12px 0 4px;color:var(--ink);font-weight:500}
+.rbar .back svg{width:20px;height:20px}
+.rbar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.rbar .pct{padding-right:12px;font:500 12px/1 var(--mono);color:var(--ink3)}
+#text{padding:22px 0 180px;font:19px/1.7 var(--serif);color:var(--ink)}
+#text p{margin:0 0 1em}
+#text h3{margin:1.6em 0 .6em;font:600 22px/1.25 var(--sans);letter-spacing:-.02em}
+#text s{text-decoration:none;border-radius:3px;cursor:pointer;transition:background .2s var(--ease)}
+#text s.on{background:var(--hl);box-shadow:0 0 0 3px var(--hl)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--rule2);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.dock .wrap{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:14px}
+.ctl{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.ctl svg{width:24px;height:24px}
+.play{width:64px;height:64px;background:var(--acc);color:var(--acc-ink)}
+.play svg{width:28px;height:28px}
+.chip{justify-self:start;height:36px;padding:0 12px;border:1px solid var(--rule2);border-radius:18px;font:500 13px/1 var(--mono);color:var(--ink)}
+.chip.r{justify-self:end}
+.sheet{position:fixed;inset:auto 0 0 0;z-index:8;background:var(--paper);border-top:1px solid var(--ink);padding:18px 0 calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s var(--ease)}
+.sheet.on{transform:none}
+.sheet h4{margin:0 0 10px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.seg button{height:38px;padding:0 14px;border:1px solid var(--rule2);border-radius:19px;font:500 14px var(--sans);color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sheet select{width:100%;height:46px;padding:0 10px;border:1px solid var(--rule2);border-radius:8px;background:var(--paper2);color:var(--ink);font:15px var(--sans);margin-bottom:18px}
+.veil{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.3);display:none}.veil.on{display:block}
+.busy{padding:60px 0;text-align:center;color:var(--ink3)}
+@media (prefers-reduced-motion:no-preference){.hero h1,.hero p{animation:rise .6s var(--ease) both}.hero p{animation-delay:.08s}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<!-- LIBRARY -->
+<div id="lib">
+  <div class="wrap">
+    <header class="mast"><span class="word"><b></b>Read Aloud</span><span class="lbl">Free · in your browser</span></header>
+    <div class="hero">
+      <span class="lbl">PDF · EPUB · Word · text — read to you</span>
+      <h1>Any document,<br><span>read aloud.</span></h1>
+      <p>Open a PDF, an e-book or a Word file and listen. It picks up where you stopped, keeps reading with the screen off, and never uploads your files.</p>
+      <div class="open">
+        <label class="btn acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open a file<input id="file" type="file" accept=".pdf,.epub,.docx,.txt,.md,.html,.htm,application/pdf,application/epub+zip,text/plain" hidden></label>
+        <button class="btn line" id="pasteBtn" type="button">Paste text</button>
+      </div>
+      <p class="formats">Works offline · no account · no ads</p>
+      <div class="paste hide" id="pasteBox"><textarea id="pasteText" placeholder="Paste an article, an email, notes…"></textarea><div class="row"><button class="btn line" id="pasteCancel" type="button">Cancel</button><button class="btn acc" id="pasteGo" type="button">Read it</button></div></div>
+    </div>
+    <section class="lib"><div class="sh"><span class="no">01</span><h2>Your library</h2><span class="ct" id="libCount">0</span></div><ol id="recent"></ol></section>
+    <div class="pro" id="pro">
+      <h2>Unlimited, once.</h2>
+      <p id="proText">Open 3 new documents a day for free — books you already started never count. One $9 license removes the limit here and in every GUI Hub tool.</p>
+      <a class="btn acc" href="https://buy.polar.sh/polar_cl_s711Mo4uMC9LU6wUPxCPq47a0H6Nkzw8ayqtr1gsTjD">Get unlimited — $9</a>
+      <div class="row2"><a class="btn line" href="https://buy.polar.sh/polar_cl_9b0UmKwo4AqnG23T5VQWzgEQ4BnBhx2GtwLva3uZJFv">$3 for 24 hours</a><button class="btn line" id="haveKey" type="button">I have a key</button></div>
+      <div class="keybox" id="keyBox"><input id="key" placeholder="Paste your license key" autocomplete="off" spellcheck="false"><button class="btn acc" id="keyOk" type="button">Unlock</button><p class="msg" id="keyMsg"></p></div>
+    </div>
+    <footer>Text extraction runs on this device with PDF.js and JSZip (open source, unmodified). Speech uses your browser’s built-in voices (Chrome and Edge have the most natural ones). On Android? The <a href="/android/?ref=read-aloud">Read Aloud app</a> keeps reading with the screen off and works offline. <a href="/">GUI Hub</a> · <a href="/free/">more free tools</a> · <a href="/legal.html">terms &amp; privacy</a></footer>
+  </div>
+</div>
+<!-- READER -->
+<div id="reader" class="hide">
+  <div class="rbar"><div class="wrap" style="display:flex;align-items:center;width:100%;padding:0 8px"><button class="back" id="back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Library</button><span class="t" id="rTitle"></span><span class="pct" id="rPct">0%</span></div></div>
+  <div class="wrap"><div id="text"></div></div>
+  <div class="dock"><div class="wrap">
+    <button class="chip" id="speedChip" type="button">1.0×</button>
+    <button class="ctl" id="prev" type="button" aria-label="Previous sentence"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
+    <button class="ctl play" id="play" type="button" aria-label="Play"><svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg id="icoPause" class="hide" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+    <button class="ctl" id="next" type="button" aria-label="Next sentence"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+    <button class="chip r" id="moreChip" type="button">Voice</button>
+  </div></div>
+</div>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"><div class="wrap">
+  <h4>Speed</h4><div class="seg" id="speeds"></div>
+  <h4>Voice</h4><select id="voice"></select>
+  <h4>Sleep timer</h4><div class="seg" id="sleep"></div>
+</div></div>
+<script>
+var CFG={"org":"27332264-5cea-4bfb-8a7c-f4cdb352de40","pids":["essentials","data","audio"],"ben":["07d8e0f4-fb9c-4d40-96f3-d1caa2ba21a2","9902c1bc-bd43-45b5-bb2b-ef5a5c92bd98","0b4f9770-ce00-4948-b1ab-fb5f42f8aac9","7b1a475b-904a-4e37-9394-48ae8e8addb9"],"pass":{"ben":["fe173897-5452-4c6c-b4ec-ae55799ff498"]},"price":"$9","limit":3};
+(function(){
+var $=function(i){return document.getElementById(i)},LIMIT=CFG.limit||3;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ---------- storage (IndexedDB) ---------- */
+var dbp=null;function db(){return dbp||(dbp=new Promise(function(ok,no){var r=indexedDB.open('guihub-read',1);r.onupgradeneeded=function(){r.result.createObjectStore('docs',{keyPath:'id'})};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}))}
+function tx(mode,fn){return db().then(function(d){return new Promise(function(ok,no){var t=d.transaction('docs',mode),s=t.objectStore('docs'),res=fn(s);t.oncomplete=function(){ok(res&&res.result!==undefined?res.result:res)};t.onerror=function(){no(t.error)}})})}
+function allDocs(){return db().then(function(d){return new Promise(function(ok){var out=[],c=d.transaction('docs').objectStore('docs').openCursor();c.onsuccess=function(){var x=c.result;if(x){out.push({id:x.value.id,title:x.value.title,pos:x.value.pos,total:x.value.total,updated:x.value.updated});x.continue()}else ok(out.sort(function(a,b){return b.updated-a.updated}))}})})}
+function getDoc(id){return db().then(function(d){return new Promise(function(ok){var r=d.transaction('docs').objectStore('docs').get(id);r.onsuccess=function(){ok(r.result)}})})}
+function putDoc(doc){return tx('readwrite',function(s){s.put(doc)})}
+function delDoc(id){return tx('readwrite',function(s){s.delete(id)})}
+/* ---------- free limit (3 new documents a day; started books never count) ---------- */
+function unlocked(){if(ls('guihub-pro')==='1')return true;if(+(ls('guihub-pass-until')||0)>Date.now())return true;return (CFG.pids||[]).some(function(p){return ls('guihub-unlock-'+p)==='1'})}
+function dayKey(){return 'ra-'+new Date().toISOString().slice(0,10)}
+function canOpenNew(){return unlocked()||(+(ls(dayKey())||0))<LIMIT}
+function countNew(){if(!unlocked())ls(dayKey(),String((+(ls(dayKey())||0))+1))}
+function proState(){if(!unlocked()){$('proText').textContent='Open '+LIMIT+' new documents a day for free — '+Math.max(0,LIMIT-(+(ls(dayKey())||0)))+' left today. Books you already started never count. One '+CFG.price+' license removes the limit here and in every GUI Hub tool.';return}$('pro').innerHTML='<h2>Unlimited ✓</h2><p>'+(ls('guihub-pro')==='1'?'Open as many documents as you like. Thank you for supporting GUI Hub.':'Your 24-hour pass is active.')+'</p>'}
+/* ---------- text extraction ---------- */
+function tidy(t){return t.replace(/­/g,'').replace(/[ \t ]+/g,' ').trim()}
+async function fromPdf(buf){var pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+ var doc=await pdfjs.getDocument({data:buf}).promise,pages=[],count={},title=(await doc.getMetadata().catch(function(){return{}})).info;title=title&&title.Title;
+ for(var p=1;p<=doc.numPages;p++){status('Reading page '+p+' of '+doc.numPages+'…');var tc=await (await doc.getPage(p)).getTextContent(),lines=[],cur=null;
+  tc.items.forEach(function(it){if(!('str' in it))return;var y=Math.round(it.transform[5]),h=Math.abs(it.transform[3])||10;if(!cur||Math.abs(cur.y-y)>h*.5){cur={y:y,h:h,t:''};lines.push(cur)}cur.t+=it.str+(it.hasEOL?'':'')});
+  lines=lines.map(function(l){return{y:l.y,h:l.h,t:tidy(l.t)}}).filter(function(l){return l.t});pages.push(lines);lines.forEach(function(l){var k=l.t.replace(/\d+/g,'#');count[k]=(count[k]||0)+1})}
+ var rep=function(t){return pages.length>3&&count[t.replace(/\d+/g,'#')]>pages.length*.5},paras=[];
+ pages.forEach(function(lines){var buf2='',prev=null;lines.forEach(function(l,i){if(/^\d{1,4}$/.test(l.t)||(rep(l.t)&&(i<2||i>lines.length-3)))return;var gap=prev?prev.y-l.y:0;
+  if(buf2&&(gap>l.h*1.9||/[.!?:"”]$/.test(buf2)&&gap>l.h*1.35)){paras.push(buf2);buf2=''}
+  buf2=buf2?(/-$/.test(buf2)&&/^[a-z]/.test(l.t)?buf2.slice(0,-1)+l.t:buf2+' '+l.t):l.t;prev=l});if(buf2)paras.push(buf2)});
+ return {title:title,paras:paras}}
+async function zipOf(buf){if(!window.JSZip)await new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';s.onload=ok;s.onerror=function(){no(new Error('could not load the unzip library'))};document.head.appendChild(s)});return JSZip.loadAsync(buf)}
+function blocks(docEl){var out=[];docEl.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,dt,dd,td').forEach(function(e){if(e.querySelector('p,li,blockquote'))return;var t=tidy(e.textContent||'');if(t)out.push(/^H\d$/.test(e.tagName)?'\u0001'+t:t)});if(!out.length){var t=tidy((docEl.body||docEl).textContent||'');if(t)out=t.split(/\n{2,}/)}return out}
+async function fromEpub(buf){var z=await zipOf(buf),P=new DOMParser(),c=P.parseFromString(await z.file('META-INF/container.xml').async('string'),'application/xml'),opfPath=c.querySelector('rootfile').getAttribute('full-path'),base=opfPath.replace(/[^/]*$/,''),opf=P.parseFromString(await z.file(opfPath).async('string'),'application/xml');
+ var man={};opf.querySelectorAll('manifest > item').forEach(function(i){man[i.getAttribute('id')]=i.getAttribute('href')});var title=(opf.getElementsByTagName('dc:title')[0]||{}).textContent,paras=[],items=opf.querySelectorAll('spine > itemref');
+ for(var k=0;k<items.length;k++){status('Reading chapter '+(k+1)+' of '+items.length+'…');var href=man[items[k].getAttribute('idref')];if(!href)continue;var f=z.file(decodeURIComponent(base+href).replace(/\/\.\//g,'/'))||z.file(base+href);if(!f)continue;paras=paras.concat(blocks(P.parseFromString(await f.async('string'),'text/html')))}
+ return {title:title,paras:paras}}
+async function fromDocx(buf){var z=await zipOf(buf),x=new DOMParser().parseFromString(await z.file('word/document.xml').async('string'),'application/xml'),W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',paras=[];
+ Array.prototype.forEach.call(x.getElementsByTagNameNS(W,'p'),function(p){var t='',st=p.getElementsByTagNameNS(W,'pStyle')[0];Array.prototype.forEach.call(p.getElementsByTagNameNS(W,'t'),function(n){t+=n.textContent});t=tidy(t);if(t)paras.push(st&&/Heading|Title/i.test(st.getAttributeNS(W,'val')||st.getAttribute('w:val')||'')?'\u0001'+t:t)});
+ return {paras:paras}}
+function fromText(t){return {paras:t.replace(/\r/g,'').split(/\n\s*\n/).map(function(p){return tidy(p.replace(/\n/g,' '))}).filter(Boolean)}}
+async function extract(file){var n=file.name.toLowerCase(),buf=await file.arrayBuffer();
+ if(/\.pdf$/.test(n)||file.type==='application/pdf')return fromPdf(buf);
+ if(/\.epub$/.test(n))return fromEpub(buf);
+ if(/\.docx$/.test(n))return fromDocx(buf);
+ var txt=new TextDecoder().decode(buf);if(/\.html?$/.test(n))return {paras:blocks(new DOMParser().parseFromString(txt,'text/html'))};return fromText(txt)}
+/* ---------- sentences ---------- */
+function sentences(paras){var out=[],pmap=[];paras.forEach(function(p,pi){var head=p.charAt(0)==='\u0001';p=head?p.slice(1):p;var parts=head?[p]:p.match(/[^.!?…]+(?:[.!?…]+["'”’)\]]*|$)\s*/g)||[p];
+ parts.forEach(function(s){s=s.trim();if(!s)return;while(s.length>360){var cut=s.lastIndexOf(', ',340);if(cut<120)cut=s.lastIndexOf(' ',340);if(cut<60)cut=340;out.push(s.slice(0,cut+1).trim());pmap.push(pi);s=s.slice(cut+1).trim()}out.push(s);pmap.push(pi)})});return {s:out,p:pmap}}
+/* ---------- speech engine: native Android TTS in the app, Web Speech in a browser ---------- */
+var A=window.GHAndroid&&GHAndroid.ttsSpeak?window.GHAndroid:null,E={},doc=null,S=[],cur=0,playing=false,rate=+(ls('ra-rate')||1),voiceName=ls('ra-voice')||'',sleepAt=0,sleepT=null;
+window.GHRead={onSentence:function(i){cur=i;mark(true);save()},onDone:function(){playing=false;icons();cur=S.length-1;save()},onError:function(m){playing=false;icons();alert('Speech stopped: '+m)},onPaused:function(i){cur=i;playing=false;icons();mark(false);save()}};
+if(A){E.voices=function(){try{return JSON.parse(A.ttsVoices()||'[]')}catch(e){return []}};
+ E.play=function(){A.ttsSpeak(JSON.stringify(S),cur,rate,voiceName,doc.title||'Reading')};E.stop=function(){A.ttsStop()};}
+else{var ss=window.speechSynthesis,vs=[];E.voices=function(){vs=ss?ss.getVoices():[];return vs.map(function(v){return{name:v.name,lang:v.lang}})};
+ var gen=0;E.play=function(){if(!ss){alert('This browser cannot speak. Try Chrome or Edge.');return}var g=++gen;ss.cancel();var go=function(i){if(g!==gen||i>=S.length){if(g===gen&&i>=S.length)GHRead.onDone();return}var u=new SpeechSynthesisUtterance(S[i]);u.rate=rate;var v=vs.find(function(v){return v.name===voiceName});if(v)u.voice=v;u.onstart=function(){if(g===gen)GHRead.onSentence(i)};u.onend=function(){if(g===gen)go(i+1)};u.onerror=function(e){if(g===gen&&e.error!=='interrupted'&&e.error!=='canceled')GHRead.onError(e.error==='synthesis-failed'||e.error==='voice-unavailable'?'this browser has no speech voices installed. Try Chrome or Edge, or the Android app.':e.error==='not-allowed'?'press Play again — the browser blocked speech until you click.':e.error)};ss.speak(u)};go(cur)};
+ E.stop=function(){gen++;if(ss)ss.cancel()};if(ss)ss.onvoiceschanged=fillVoices}
+function icons(){$('icoPlay').classList.toggle('hide',playing);$('icoPause').classList.toggle('hide',!playing);$('play').setAttribute('aria-label',playing?'Pause':'Play')}
+function mark(scroll){var o=document.querySelector('#text s.on');if(o)o.classList.remove('on');var e=document.querySelector('#text s[data-i="'+cur+'"]');if(e){e.classList.add('on');if(scroll){var r=e.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)e.scrollIntoView({block:'center',behavior:'smooth'})}}$('rPct').textContent=(S.length?Math.round(cur/Math.max(1,S.length-1)*100):0)+'%'}
+var saveT=null;function save(){if(!doc)return;var d=doc,c=cur;clearTimeout(saveT);saveT=setTimeout(function(){d.pos=c;d.updated=Date.now();putDoc(d)},400)}
+function play(){if(!S.length)return;playing=true;icons();E.play();armSleep()}
+function pause(){playing=false;icons();E.stop();mark(false);save()}
+function jump(i){cur=Math.max(0,Math.min(S.length-1,i));mark(true);save();if(playing){E.stop();play()}}
+function armSleep(){clearTimeout(sleepT);if(sleepAt>Date.now())sleepT=setTimeout(function(){pause();sleepAt=0;renderSleep()},sleepAt-Date.now())}
+/* ---------- screens ---------- */
+function status(t){$('text').innerHTML='<p class="busy">'+esc(t)+'</p>'}
+function show(r){$('lib').classList.toggle('hide',r);$('reader').classList.toggle('hide',!r);window.scrollTo(0,0)}
+async function openDoc(d){doc=d;var x=sentences(d.paras);S=x.s;cur=Math.min(d.pos||0,S.length-1);$('rTitle').textContent=d.title;show(true);
+ var html='',last=-1;S.forEach(function(s,i){var pi=x.p[i];if(pi!==last){if(last>=0)html+=d.paras[last].charAt(0)==='\u0001'?'</h3>':'</p>';html+=d.paras[pi].charAt(0)==='\u0001'?'<h3>':'<p>';last=pi}html+='<s data-i="'+i+'">'+esc(s)+'</s> '});if(last>=0)html+='</p>';
+ $('text').innerHTML=html||'<p class="busy">No readable text found. Scanned PDFs are pictures of text — run them through OCR first.</p>';mark(true);history.pushState({r:1},'')}
+async function openFile(f){if(!f)return;if(!canOpenNew()){proState();$('pro').scrollIntoView({behavior:'smooth'});$('proText').innerHTML='<b>Today’s '+LIMIT+' free documents are used.</b> Unlock to open more, or come back tomorrow — books in your library keep playing.';return}
+ show(true);$('rTitle').textContent=f.name;status('Opening '+f.name+'…');
+ try{var r=await extract(f),paras=r.paras.filter(Boolean);if(!paras.length)throw new Error('no text');var d={id:'d'+Date.now(),title:tidy(r.title||'')||f.name.replace(/\.[^.]+$/,''),paras:paras,pos:0,total:0,updated:Date.now()};d.total=sentences(paras).s.length;countNew();await putDoc(d);proState();openDoc(d)}
+ catch(e){status(e.message==='no text'?'No readable text in this file. Scanned PDFs are images — make them searchable with OCR first, then open them here.':'Could not open '+f.name+': '+e.message)}}
+async function renderLib(){var L=await allDocs().catch(function(){return []});$('libCount').textContent=L.length;
+ $('recent').innerHTML=L.length?L.map(function(d){var p=d.total?Math.round(d.pos/Math.max(1,d.total-1)*100):0;return '<li><a href="#" data-id="'+d.id+'" style="text-decoration:none;min-width:0"><b>'+esc(d.title)+'</b><small>'+p+'% · '+new Date(d.updated).toLocaleDateString()+'</small><span class="bar"><i style="width:'+p+'%"></i></span></a><button class="rm" data-rm="'+d.id+'" aria-label="Remove">×</button></li>'}).join(''):'<li class="empty" style="display:block;border:0">Nothing here yet. Open a PDF, an EPUB or a Word file.</li>'}
+$('recent').addEventListener('click',async function(e){var a=e.target.closest('[data-id]'),rm=e.target.closest('[data-rm]');if(rm){await delDoc(rm.dataset.rm);renderLib();return}if(a){e.preventDefault();openDoc(await getDoc(a.dataset.id))}});
+$('file').onchange=function(){openFile(this.files[0]);this.value=''};
+$('pasteBtn').onclick=function(){$('pasteBox').classList.remove('hide');$('pasteText').focus()};$('pasteCancel').onclick=function(){$('pasteBox').classList.add('hide')};
+$('pasteGo').onclick=function(){var t=$('pasteText').value.trim();if(!t)return;var f=new File([t],(t.split(/\s+/).slice(0,6).join(' ')||'Pasted text')+'.txt',{type:'text/plain'});$('pasteText').value='';$('pasteBox').classList.add('hide');openFile(f)};
+$('back').onclick=function(){history.back()};window.onpopstate=function(){if(!$('reader').classList.contains('hide')){pause();doc=null;show(false);renderLib()}};
+$('play').onclick=function(){playing?pause():play()};$('prev').onclick=function(){jump(cur-1)};$('next').onclick=function(){jump(cur+1)};
+$('text').addEventListener('click',function(e){var s=e.target.closest('s[data-i]');if(s){cur=+s.dataset.i;mark(false);if(playing){E.stop();play()}else play()}});
+/* settings sheet */
+var SPEEDS=[0.75,1,1.25,1.5,1.75,2,2.5,3];
+function renderSpeeds(){$('speeds').innerHTML=SPEEDS.map(function(s){return '<button type="button" data-s="'+s+'" class="'+(s===rate?'on':'')+'">'+s+'×</button>'}).join('');$('speedChip').textContent=String(rate)+'×'}
+function fillVoices(){var v=E.voices(),sel=$('voice');sel.innerHTML='<option value="">Default voice</option>'+v.map(function(x){return '<option value="'+esc(x.name)+'"'+(x.name===voiceName?' selected':'')+'>'+esc(x.name)+(x.lang?' · '+esc(x.lang):'')+'</option>'}).join('')}
+function renderSleep(){var opts=[[0,'Off'],[15,'15 min'],[30,'30 min'],[60,'60 min']],left=sleepAt>Date.now()?Math.ceil((sleepAt-Date.now())/6e4):0;$('sleep').innerHTML=opts.map(function(o){return '<button type="button" data-m="'+o[0]+'" class="'+((o[0]===0&&!left)||(left&&o[0]>=left&&o[0]-left<15&&o[0])?'on':'')+'">'+o[1]+'</button>'}).join('')}
+function sheet(on){$('sheet').classList.toggle('on',on);$('veil').classList.toggle('on',on);if(on){fillVoices();renderSpeeds();renderSleep()}}
+$('speedChip').onclick=$('moreChip').onclick=function(){sheet(true)};$('veil').onclick=function(){sheet(false)};
+$('speeds').onclick=function(e){var b=e.target.closest('[data-s]');if(!b)return;rate=+b.dataset.s;ls('ra-rate',String(rate));renderSpeeds();if(playing){E.stop();play()}};
+$('voice').onchange=function(){voiceName=this.value;ls('ra-voice',voiceName);if(playing){E.stop();play()}};
+$('sleep').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;var m=+b.dataset.m;sleepAt=m?Date.now()+m*6e4:0;armSleep();renderSleep()};
+/* license key */
+$('haveKey').onclick=function(){$('keyBox').classList.toggle('on')};
+$('keyOk').onclick=async function(){var m=$('keyMsg'),k=$('key').value.trim();if(!k){m.textContent='Paste the key first.';return}m.textContent='Checking…';
+ try{var r=await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,organization_id:CFG.org})}),j=await r.json();
+  if(r.ok&&j.status==='granted'&&CFG.pass&&CFG.pass.ben.indexOf(j.benefit_id)>=0){var ex=j.expires_at?Date.parse(j.expires_at):0;if(ex&&ex<Date.now())m.textContent='That 24-hour pass has expired.';else{ls('guihub-pass-until',String(ex||Date.now()+864e5));proState()}}
+  else if(r.ok&&j.status==='granted'&&(!j.benefit_id||CFG.ben.indexOf(j.benefit_id)>=0)){ls('guihub-pro','1');proState()}
+  else m.textContent=r.status===404?'That key was not found — check it was copied completely.':'That key is not a GUI Hub license.'}catch(e){m.textContent='Could not reach the license server — unlocking needs a connection once.'}};
+renderSpeeds();proState();renderLib();
+window.GHReadTest={extract:extract,sentences:sentences,openFile:openFile};
+})();
+</script>
+</body>
+</html>
