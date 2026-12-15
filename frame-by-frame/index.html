@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Watch a Video Frame by Frame Online — Free Frame Stepper, No Upload</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><meta name="description" content="Step through any video one frame at a time: slow motion to 0.1×, A–B loop, zoom, frame numbers and timecode, save the exact frame as a PNG. Runs in your browser — nothing is uploaded."><link rel="canonical" href="https://guihub.cc/frame-by-frame/"><meta property="og:title" content="Watch a Video Frame by Frame Online — Free Frame Stepper, No Upload"><meta property="og:description" content="Step through any video one frame at a time: slow motion to 0.1×, A–B loop, zoom, frame numbers and timecode, save the exact frame as a PNG. Runs in your browser — nothing is uploaded."><meta property="og:url" content="https://guihub.cc/frame-by-frame/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GUI Hub Frame by Frame","applicationCategory":"MultimediaApplication","operatingSystem":"Web, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Step through any video one frame at a time: slow motion to 0.1×, A–B loop, zoom, frame numbers and timecode, save the exact frame as a PNG. Runs in your browser — nothing is uploaded."}</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3ac4e468de89419fb0b3e91bb186422d"}'></script>
+<style>
+:root{
+  --paper:#ffffff; --paper2:#f6f7f9; --ink:#0f1115; --ink2:#454b55; --ink3:#6b7280;
+  --rule:rgba(15,17,21,.12); --rule2:rgba(15,17,21,.22); --acc:#2f5bea; --acc-ink:#fff; --stage:#0b0c0e;
+  --sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0e1013; --paper2:#15181d; --ink:#eef0f3; --ink2:#c3c8d0; --ink3:#8b93a0;
+  --rule:rgba(238,240,243,.12); --rule2:rgba(238,240,243,.24); --acc:#7d9bff; --acc-ink:#0b0e12; --stage:#000;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--paper);color:var(--ink2);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.lbl{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.mast{display:flex;align-items:baseline;justify-content:space-between;padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+.word{font:600 18px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.word b{display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--acc);border-radius:2px;transform:translateY(-1px)}
+.hide{display:none!important}
+.hero{padding:34px 0 22px}
+.hero .lbl{display:block;margin-bottom:18px}
+h1{margin:0;color:var(--ink);font:600 clamp(2.6rem,11vw,4.4rem)/.95 var(--sans);letter-spacing:-.045em}
+h1 span{color:var(--ink3)}
+.hero p{margin:18px 0 0;max-width:42ch;font-size:17px;line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 20px;border-radius:8px;font:600 16px var(--sans);text-decoration:none;cursor:pointer}
+.btn.acc{background:var(--acc);color:var(--acc-ink)}
+.btn.line{border:1px solid var(--rule2);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.drop{margin:26px 0 0;padding:26px;border:1px dashed var(--rule2);border-radius:10px;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.drop.over{border-color:var(--acc);background:var(--paper2)}
+.drop small{font:500 11px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.uses{list-style:none;margin:30px 0 0;padding:0;border-top:1px solid var(--rule2);display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.uses li{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.uses b{display:block;color:var(--ink);font-weight:600}
+/* Player */
+.stage{position:relative;margin:18px 0 0;background:var(--stage);border-radius:8px;overflow:hidden;touch-action:none;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.stage video{max-width:100%;max-height:100%;transform-origin:center center;will-change:transform}
+.stage.zoomed{cursor:grab}
+.read{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;margin:12px 0 0;font:500 13px/1.3 var(--mono);color:var(--ink)}
+.read .fr{color:var(--ink3);white-space:nowrap}
+.read span{min-width:0}
+.read select{height:34px;padding:0 6px;border:1px solid var(--rule2);border-radius:6px;background:var(--paper2);font:500 13px var(--mono)}
+input[type=range]{width:100%;margin:12px 0 0;accent-color:var(--acc)}
+.ctl{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 0}
+.ctl button{height:48px;min-width:56px;padding:0 10px;border:1px solid var(--rule2);border-radius:8px;font:500 14px var(--mono);color:var(--ink)}
+.ctl .play{min-width:72px;background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.ctl svg{width:22px;height:22px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--rule)}
+.opts h4{margin:0 0 8px;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{height:36px;padding:0 12px;border:1px solid var(--rule2);border-radius:18px;font:500 13px var(--sans);color:var(--ink)}
+.seg button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.msg{min-height:22px;margin:10px 0 0;font-size:14px}
+.keys{margin:14px 0 0;font:500 12px/1.7 var(--mono);color:var(--ink3)}
+.keys kbd{font:inherit;padding:1px 6px;border:1px solid var(--rule2);border-radius:4px;color:var(--ink2)}
+.pro{margin:40px 0 0;padding:24px 0 0;border-top:1px solid var(--ink)}
+.pro h2{margin:0 0 6px;font:600 24px/1.1 var(--sans);letter-spacing:-.025em;color:var(--ink)}
+.pro p{margin:0 0 16px;max-width:46ch}
+.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.keybox{display:none;margin-top:14px;max-width:420px}.keybox.on{display:block}
+.keybox input{width:100%;height:50px;padding:0 14px;border:1px solid var(--rule2);border-radius:8px;background:var(--paper2);color:var(--ink);font:400 15px var(--mono)}
+.keybox .btn{margin-top:10px;width:100%}
+footer{margin:40px 0 30px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;line-height:1.6;color:var(--ink3)}
+@media (hover:none){.keys{display:none}}
+@media (prefers-reduced-motion:no-preference){.hero h1,.hero p{animation:rise .6s var(--ease) both}.hero p{animation-delay:.08s}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body data-home>
+<div class="wrap">
+  <header class="mast"><span class="word"><b></b>Frame by Frame</span><span class="lbl">Free · in your browser</span></header>
+
+  <div id="intro">
+    <div class="hero">
+      <span class="lbl">Step · slow motion · loop · zoom · save a frame</span>
+      <h1>Any video,<br><span>one frame at a time.</span></h1>
+      <p>Open a video and step through it frame by frame — a golf swing, a dance move, a goal, a sign in the background. Slow it down to 0.1×, loop a moment, zoom in, and save the exact frame as an image. Nothing is uploaded.</p>
+      <div class="drop" id="drop">
+        <label class="btn acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Open a video<input id="file" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" hidden></label>
+        <small>MP4 · MOV · WebM · MKV — or drop a file here</small>
+      </div>
+    </div>
+    <ol class="uses">
+      <li><b>Sports & coaching</b>Check a swing, a stride or a serve position by position.</li>
+      <li><b>Dance & animation</b>Learn a move, study timing, count the frames.</li>
+      <li><b>Find the moment</b>Read a plate, a sign or a score that flashes by.</li>
+      <li><b>Grab a still</b>Save the sharpest frame as a full-size PNG.</li>
+    </ol>
+  </div>
+
+  <div id="player" class="hide">
+    <div class="stage" id="stage"><video id="v" playsinline muted preload="auto"></video></div>
+    <div class="read"><span id="tc">00:00:00.000</span><span class="fr" id="fr">frame 0 / 0</span><select id="fps" aria-label="Frames per second"></select></div>
+    <input type="range" id="scrub" min="0" max="0" step="1" value="0" aria-label="Position">
+    <div class="ctl">
+      <button type="button" id="b10" aria-label="Back 10 frames">−10</button>
+      <button type="button" id="b1" aria-label="Back 1 frame"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
+      <button type="button" class="play" id="play" aria-label="Play"><svg id="icoPlay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg id="icoPause" class="hide" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+      <button type="button" id="f1" aria-label="Forward 1 frame"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+      <button type="button" id="f10" aria-label="Forward 10 frames">+10</button>
+    </div>
+    <div class="opts">
+      <div><h4>Speed</h4><div class="seg" id="speed"><button data-v="0.1" type="button">0.1×</button><button data-v="0.25" type="button">0.25×</button><button data-v="0.5" type="button">0.5×</button><button data-v="1" class="on" type="button">1×</button></div></div>
+      <div><h4>Loop</h4><div class="seg"><button type="button" id="la">Set A</button><button type="button" id="lb">Set B</button><button type="button" id="lx">Clear</button></div><div class="msg" id="loopMsg"></div></div>
+      <div><h4>Zoom</h4><div class="seg" id="zoom"><button data-v="1" class="on" type="button">1×</button><button data-v="2" type="button">2×</button><button data-v="4" type="button">4×</button></div></div>
+    </div>
+    <div class="acts"><button class="btn acc" id="save" type="button">Save this frame</button><label class="btn line">Open another video<input id="file2" type="file" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" hidden></label></div>
+    <p class="msg" id="msg"></p>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> one frame · <kbd>Shift</kbd>+arrow ten · <kbd>Space</kbd> play · <kbd>[</kbd> <kbd>]</kbd> loop A/B · <kbd>S</kbd> save frame</p>
+  </div>
+
+  <div class="pro" id="pro">
+    <h2>Unlimited, once.</h2>
+    <p id="proText">Stepping, slow motion, loops and zoom are always free. Saving frames is free 3 times a day — one $9 license removes the limit here and in every GUI Hub tool.</p>
+    <a class="btn acc" href="https://buy.polar.sh/polar_cl_s711Mo4uMC9LU6wUPxCPq47a0H6Nkzw8ayqtr1gsTjD">Get unlimited — $9</a>
+    <div class="row2"><a class="btn line" href="https://buy.polar.sh/polar_cl_9b0UmKwo4AqnG23T5VQWzgEQ4BnBhx2GtwLva3uZJFv">$3 for 24 hours</a><button class="btn line" id="haveKey" type="button">I have a key</button></div>
+    <div class="keybox" id="keyBox"><input id="key" placeholder="Paste your license key" autocomplete="off" spellcheck="false"><button class="btn acc" id="keyOk" type="button">Unlock</button><p class="msg" id="keyMsg"></p></div>
+  </div>
+  <footer>The video plays from your device — it is never uploaded. Frame rates are read with Mediabunny (open source, unmodified). On Android? The <a href="/android/?ref=frame-by-frame">Frame by Frame app</a> does the same offline. <a href="/">GUI Hub</a> · <a href="/free/">more free tools</a> · <a href="/legal.html">terms &amp; privacy</a></footer>
+</div>
+
+<script>
+var CFG={"org":"27332264-5cea-4bfb-8a7c-f4cdb352de40","pids":["essentials","data","audio"],"ben":["07d8e0f4-fb9c-4d40-96f3-d1caa2ba21a2","9902c1bc-bd43-45b5-bb2b-ef5a5c92bd98","0b4f9770-ce00-4948-b1ab-fb5f42f8aac9","7b1a475b-904a-4e37-9394-48ae8e8addb9"],"pass":{"ben":["fe173897-5452-4c6c-b4ec-ae55799ff498"]},"price":"$9","limit":3};
+(function(){
+var $=function(i){return document.getElementById(i)},v=$('v'),LIMIT=CFG.limit||3,fps=30,A=null,B=null,zoom=1,px=0,py=0,name='video',rvfc=!!(v.requestVideoFrameCallback);
+function ls(k,val){try{if(val===undefined)return localStorage.getItem(k);localStorage.setItem(k,val)}catch(e){return null}}
+function unlocked(){if(ls('guihub-pro')==='1')return true;if(+(ls('guihub-pass-until')||0)>Date.now())return true;return (CFG.pids||[]).some(function(p){return ls('guihub-unlock-'+p)==='1'})}
+function dayKey(){return 'fb-'+new Date().toISOString().slice(0,10)}
+function left(){return Math.max(0,LIMIT-(+(ls(dayKey())||0)))}
+function proState(){if(unlocked()){$('pro').classList.add('hide');return}$('proText').textContent='Stepping, slow motion, loops and zoom are always free. Saving frames is free '+LIMIT+' times a day — '+left()+' left today. One '+CFG.price+' license removes the limit here and in every GUI Hub tool.'}
+function tc(t){t=Math.max(0,t||0);var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+s.toFixed(3).padStart(6,'0')}
+function total(){return isFinite(v.duration)?Math.max(1,Math.round(v.duration*fps)):1}
+function frameOf(t){return Math.min(total()-1,Math.floor(t*fps+1e-4))}
+function cur(){return frameOf(v.currentTime)}
+function show(t){var n=frameOf(t);$('tc').textContent=tc(t);$('fr').textContent='frame '+(n+1)+' / '+total();$('scrub').max=total()-1;if(document.activeElement!==$('scrub'))$('scrub').value=n}
+function seekFrame(n){n=Math.max(0,Math.min(total()-1,n));v.pause();v.currentTime=(n+0.5)/fps;show(v.currentTime)}
+function step(k){seekFrame(cur()+k)}
+function icons(){var p=!v.paused;$('icoPlay').classList.toggle('hide',p);$('icoPause').classList.toggle('hide',!p)}
+function loopCheck(t){if(A!=null&&B!=null&&B>A&&t>=B){v.currentTime=A}}
+function tick(now,md){var t=md?md.mediaTime:v.currentTime;show(t);loopCheck(t);if(!v.paused)v.requestVideoFrameCallback(tick)}
+v.addEventListener('play',function(){icons();if(rvfc)v.requestVideoFrameCallback(tick)});
+v.addEventListener('pause',icons);
+v.addEventListener('seeked',function(){show(v.currentTime)});
+v.addEventListener('timeupdate',function(){if(!rvfc){show(v.currentTime);loopCheck(v.currentTime)}});
+v.addEventListener('loadedmetadata',function(){show(0)});
+v.addEventListener('error',function(){$('msg').textContent='This '+(window.GHAndroid?'phone':'browser')+' can’t play this video'+(/\.(mov|mkv|hevc)$/i.test(name)?' — it is probably H.265/HEVC (iPhone “High Efficiency”). Try Chrome or Edge on Windows with the HEVC extension, Safari on a Mac, or export the clip as “Most Compatible” (H.264).':'.')});
+function fillFps(detected){var list=[23.976,24,25,29.97,30,50,59.94,60,120,240];if(detected&&list.indexOf(detected)<0)list.push(detected);list.sort(function(a,b){return a-b});$('fps').innerHTML=list.map(function(f){return '<option value="'+f+'"'+(f===fps?' selected':'')+'>'+f+' fps'+(f===detected?' (detected)':'')+'</option>'}).join('')}
+async function detectFps(file){
+  try{var MB=await import('https://cdn.jsdelivr.net/npm/mediabunny@1.62.1/dist/bundles/mediabunny.min.mjs');
+    var input=new MB.Input({source:new MB.BlobSource(file),formats:MB.ALL_FORMATS}),tr=await input.getPrimaryVideoTrack();
+    if(tr){var st=await tr.computePacketStats(120);if(st&&st.averagePacketRate>1){var r=st.averagePacketRate,known=[23.976,24,25,29.97,30,50,59.94,60,120,240];for(var i=0;i<known.length;i++)if(Math.abs(known[i]-r)<.06*known[i]/30+.02){r=known[i];break}return Math.round(r*1000)/1000}}}catch(e){}
+  return 0}
+async function openFile(file){
+  if(!file)return;name=file.name||'video';$('msg').textContent='';A=B=null;$('loopMsg').textContent='';setZoom(1);
+  if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(file);v.playbackRate=+(document.querySelector('#speed .on')||{dataset:{v:1}}).dataset.v;
+  $('intro').classList.add('hide');$('player').classList.remove('hide');
+  fps=30;fillFps(0);var d=await detectFps(file);if(d){fps=d;fillFps(d)}else $('msg').textContent='Frame rate not found in the file — pick it from the list if 30 fps is wrong.';
+  await new Promise(function(ok){if(v.readyState>=1)ok();else v.addEventListener('loadedmetadata',ok,{once:true})});seekFrame(0);
+}
+$('fps').onchange=function(){var n=cur();fps=+this.value;seekFrame(Math.round(n));};
+$('file').onchange=function(){openFile(this.files[0]);this.value=''};
+$('file2').onchange=function(){openFile(this.files[0]);this.value=''};
+var drop=$('drop');['dragenter','dragover'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(e){drop.addEventListener(e,function(ev){ev.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){var f=e.dataTransfer.files[0];if(f)openFile(f)});
+$('play').onclick=function(){if(v.paused)v.play();else v.pause()};
+$('b1').onclick=function(){step(-1)};$('f1').onclick=function(){step(1)};$('b10').onclick=function(){step(-10)};$('f10').onclick=function(){step(10)};
+$('scrub').oninput=function(){seekFrame(+this.value)};
+$('speed').onclick=function(e){var b=e.target.closest('button');if(!b)return;v.playbackRate=+b.dataset.v;Array.prototype.forEach.call(this.children,function(x){x.classList.toggle('on',x===b)})};
+function loopText(){$('loopMsg').textContent=(A!=null?'A '+tc(A):'')+(B!=null?'  →  B '+tc(B):'')+(A!=null&&B!=null&&B<=A?' (B must be after A)':'')}
+$('la').onclick=function(){A=(cur()+.5)/fps;loopText()};$('lb').onclick=function(){B=(cur()+.5)/fps;loopText();if(A!=null&&B>A){v.currentTime=A;v.play()}};$('lx').onclick=function(){A=B=null;loopText()};
+function apply(){v.style.transform=zoom===1?'':'scale('+zoom+') translate('+px+'px,'+py+'px)';$('stage').classList.toggle('zoomed',zoom>1)}
+function setZoom(z){zoom=z;px=py=0;apply();Array.prototype.forEach.call($('zoom').children,function(x){x.classList.toggle('on',+x.dataset.v===z)})}
+$('zoom').onclick=function(e){var b=e.target.closest('button');if(b)setZoom(+b.dataset.v)};
+var drag=null;$('stage').addEventListener('pointerdown',function(e){if(zoom>1){drag={x:e.clientX,y:e.clientY,px:px,py:py};this.setPointerCapture(e.pointerId)}});
+$('stage').addEventListener('pointermove',function(e){if(!drag)return;px=drag.px+(e.clientX-drag.x)/zoom;py=drag.py+(e.clientY-drag.y)/zoom;apply()});
+$('stage').addEventListener('pointerup',function(){drag=null});
+async function save(){
+  if(!v.videoWidth)return;if(!unlocked()&&!left()){proState();$('pro').scrollIntoView({behavior:'smooth'});return}
+  var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  var blob=await new Promise(function(ok){c.toBlob(ok,'image/png')});if(!blob){$('msg').textContent='This frame could not be captured.';return}
+  var n=cur()+1,a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name.replace(/\.[^.]+$/,'')+'-frame-'+n+'.png';document.body.appendChild(a);a.click();a.remove();
+  if(!unlocked())ls(dayKey(),String((+(ls(dayKey())||0))+1));proState();$('msg').textContent='Saved frame '+n+' ('+c.width+'×'+c.height+' PNG).';return a.download}
+$('save').onclick=save;
+document.addEventListener('keydown',function(e){if($('player').classList.contains('hide')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;var k=e.key;
+  if(k==='ArrowRight'||k==='.'){step(e.shiftKey?10:1);e.preventDefault()}else if(k==='ArrowLeft'||k===','){step(e.shiftKey?-10:-1);e.preventDefault()}
+  else if(k===' '){$('play').click();e.preventDefault()}else if(k==='[')$('la').click();else if(k===']')$('lb').click();else if(k==='Escape')$('lx').click();else if(k==='s'||k==='S')save()});
+$('haveKey').onclick=function(){$('keyBox').classList.toggle('on')};
+$('keyOk').onclick=async function(){var m=$('keyMsg'),k=$('key').value.trim();if(!k){m.textContent='Paste the key first.';return}m.textContent='Checking…';
+ try{var r=await fetch('https://api.polar.sh/v1/customer-portal/license-keys/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:k,organization_id:CFG.org})}),j=await r.json();
+  if(r.ok&&j.status==='granted'&&CFG.pass&&CFG.pass.ben.indexOf(j.benefit_id)>=0){var ex=j.expires_at?Date.parse(j.expires_at):0;if(ex&&ex<Date.now())m.textContent='That 24-hour pass has expired.';else{ls('guihub-pass-until',String(ex||Date.now()+864e5));proState()}}
+  else if(r.ok&&j.status==='granted'&&(!j.benefit_id||CFG.ben.indexOf(j.benefit_id)>=0)){ls('guihub-pro','1');proState()}
+  else m.textContent=r.status===404?'That key was not found — check it was copied completely.':'That key is not a GUI Hub license.'}catch(e){m.textContent='Could not reach the license server — unlocking needs a connection once.'}};
+proState();
+window.GHFramesTest={open:openFile,step:step,frame:function(){return cur()+1},fps:function(){return fps},save:save};
+})();
+</script>
+</body>
+</html>
