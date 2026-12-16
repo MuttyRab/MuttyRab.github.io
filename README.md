@@ -171,7 +171,7 @@ GUI Hub has three apps — **Essentials** (video, photos, Word/PowerPoint/PDF, t
 ## Guides
 
 - [Offline PDF Compressor & Combiner — Merge, Compress, Lock](https://guihub.cc/guides/merge-compress-protect-pdf-offline.html)
-- [Bulk Rename Hundreds of Files Safely, with Preview](https://guihub.cc/guides/bulk-rename-files-with-preview.html)
+- [Mass Rename Files with Preview — Windows, Mac, Linux](https://guihub.cc/guides/bulk-rename-files-with-preview.html)
 - [Send Large Files Without the Cloud — Free](https://guihub.cc/guides/send-large-files-without-cloud.html)
 - [Move Google Photos to Immich (Takeout Import), Step by Step](https://guihub.cc/guides/google-takeout-to-immich-without-command-line.html)
 - [Compress a Video for Discord, Email or WhatsApp (Offline)](https://guihub.cc/guides/compress-video-for-discord-email-offline.html)
