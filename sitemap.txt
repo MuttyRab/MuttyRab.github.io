@@ -9,6 +9,7 @@ https://guihub.cc/android/read/
 https://guihub.cc/android/texts/
 https://guihub.cc/android/frames/
 https://guihub.cc/android/pantry/
+https://guihub.cc/android/touch/
 https://guihub.cc/read-aloud/
 https://guihub.cc/frame-by-frame/
 https://guihub.cc/ai/
