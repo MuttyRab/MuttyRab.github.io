@@ -2,6 +2,9 @@ https://guihub.cc/
 https://guihub.cc/llms.txt
 https://guihub.cc/agents/
 https://guihub.cc/android/
+https://guihub.cc/android/pdf/
+https://guihub.cc/android/video/
+https://guihub.cc/android/photo/
 https://guihub.cc/android/read/
 https://guihub.cc/android/texts/
 https://guihub.cc/android/frames/
