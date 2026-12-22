@@ -13,6 +13,7 @@ https://guihub.cc/android/touch/
 https://guihub.cc/android/blur/
 https://guihub.cc/android/cards/
 https://guihub.cc/android/sleep/
+https://guihub.cc/records/
 https://guihub.cc/read-aloud/
 https://guihub.cc/frame-by-frame/
 https://guihub.cc/ai/
@@ -463,4 +464,5 @@ https://guihub.cc/guides/password-protect-multiple-pdf-files.html
 https://guihub.cc/guides/batch-print-pdf-files-in-a-folder.html
 https://guihub.cc/guides/can-chatgpt-convert-images-to-pdf.html
 https://guihub.cc/guides/can-chatgpt-compress-a-video.html
+https://guihub.cc/guides/print-text-messages-for-court.html
 https://guihub.cc/legal.html

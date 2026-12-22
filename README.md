@@ -238,6 +238,7 @@ GUI Hub has three apps — **Essentials** (video, photos, Word/PowerPoint/PDF, t
 - [How to Batch Print All PDF Files in a Folder (Windows, Mac) — 4 Free Ways](https://guihub.cc/guides/batch-print-pdf-files-in-a-folder.html)
 - [Can ChatGPT Convert Images to PDF? What Works (Free, No Upload)](https://guihub.cc/guides/can-chatgpt-convert-images-to-pdf.html)
 - [Can ChatGPT Compress a Video? What Works Instead (Free & Offline)](https://guihub.cc/guides/can-chatgpt-compress-a-video.html)
+- [How to Print Text Messages for Court or a Dispute](https://guihub.cc/guides/print-text-messages-for-court.html)
 
 ## About this repository
 

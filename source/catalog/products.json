@@ -81,5 +81,16 @@
     "checkoutUrl": "https://buy.polar.sh/polar_cl_EHdGKICFBoOVURV89iVPuLR1mlnG9UwgWJY043IdUNV",
     "productId": "f71e02e5-24c2-4b7d-91c0-c20351fc6b8d",
     "scope": "pay-what-you-want thank-you, not a license"
+  },
+  "records": {
+    "name": "GUI Hub Message Records",
+    "price": "$29",
+    "checkoutUrl": "https://buy.polar.sh/polar_cl_CydryFM7JTQW2nvUGh2pdqzF5TWbzYNED4qtq1Gc5mk",
+    "productId": "9537bc25-a434-4d4b-9a31-ed3297ae0584",
+    "benefitIds": [
+      "70370513-ca54-4b3f-b59c-7b33389f51d4"
+    ],
+    "allAccessIncludedBefore": "2026-12-23T00:00:00Z",
+    "scope": "guihub.cc/records only; All-Access keys bought before the date above include it (they were sold as 'every tool we add later')"
   }
 }
