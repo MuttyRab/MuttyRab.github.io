@@ -26,6 +26,16 @@ GUI Hub is a desktop app for **Windows, macOS and Linux** that gives well-known 
 - Runs the official, pinned, SHA-256-verified release of each tool.
 - Files never leave your computer.
 
+## Message Records: messages and email to one numbered PDF
+
+A separate browser tool for people who have to hand a conversation to someone else (a dispute, a claim, a lawyer): https://guihub.cc/records/
+
+- Reads WhatsApp exports (.zip/.txt), iMessage/SMS databases (chat.db/sms.db), Android "SMS Backup & Restore" .xml, and email (.eml/.mbox).
+- Makes one PDF: every message and page numbered, date range, cover page, photos in place, SHA-256 of each source file, plus a CSV index.
+- Runs in the browser; the files are not uploaded. [See a sample PDF](https://guihub.cc/records/sample-record.pdf).
+- First 25 messages free, then $29 once. It is not legal advice or a certification; courts have their own rules.
+- Guide: [How to print text messages for court](https://guihub.cc/guides/print-text-messages-for-court.html)
+
 ## MCP tools (77)
 
 | Tool | What it does |
